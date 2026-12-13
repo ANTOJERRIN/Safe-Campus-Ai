@@ -32,6 +32,11 @@ await check('frontend HTML', '/', undefined, async response => {
 await check('Express health', '/api/health', undefined, async response => {
   assert.equal((await json(response)).status, 'ok');
 });
+await check('unknown API endpoint returns JSON', '/api/unknown', undefined, async response => {
+  assert.equal(response.status, 404);
+  assert.match(response.headers.get('content-type'), /application\/json/);
+  assert.ok((await response.json()).error);
+});
 await check('SMS analysis contract', '/api/analyze/sms', { message: 'Urgent! Share your OTP immediately to unlock your bank account.' }, analysis('indicators'));
 await check('email analysis contract', '/api/analyze/email', { senderEmail: 'security@example.com', subject: 'Account verification', content: 'Please send your password immediately to verify your account.', links: '' }, analysis('suspiciousPatterns'));
 await check('internship analysis contract', '/api/analyze/internship', { companyName: 'Example Training', role: 'Intern', description: 'Pay a registration fee before you can start your internship.' }, analysis('warningSigns', ['verifiedInfo', 'verificationChecklist']));
