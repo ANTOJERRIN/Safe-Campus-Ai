@@ -88,10 +88,10 @@ export default function EmergencyHelpPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#0D9488]">
+      <div className="flow-page-heading space-y-2">
+        <div className="flow-page-heading__label">
           <PhoneCall className="h-4 w-4" aria-hidden="true" />
-          <span>Module 04 · Emergency Directory &amp; Incident Playbooks</span>
+          <span>Emergency contacts &amp; procedures</span>
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B162C] sm:text-3xl">
           Campus Emergency Information Assistant
@@ -146,7 +146,7 @@ export default function EmergencyHelpPage({
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 flow-primary rounded-lg px-4 py-2 text-xs font-semibold text-white"
                 >
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{saving ? 'Saving…' : cloudMode ? 'Save to Account' : 'Save Locally'}</span>
@@ -187,7 +187,7 @@ export default function EmergencyHelpPage({
             return (
               <div
                 key={contact.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4"
+                className="flex flex-col justify-between glass-card p-5 space-y-4"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
@@ -273,7 +273,7 @@ export default function EmergencyHelpPage({
           {nationalContacts.map((contact) => (
             <div
               key={contact.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4"
+              className="flex flex-col justify-between glass-card p-5 space-y-4"
             >
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-[#0D9488]">{contact.availability}</p>
@@ -289,7 +289,7 @@ export default function EmergencyHelpPage({
                 </span>
                 <a
                   href={`tel:${contact.phone}`}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 flow-primary rounded-lg px-4 py-2 text-xs font-semibold text-white transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Call {contact.phone}</span>
@@ -340,7 +340,7 @@ export default function EmergencyHelpPage({
           {EMERGENCY_PROCEDURES.map((proc) => (
             <div
               key={proc.id}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+              className="glass-card p-6 space-y-4"
             >
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>

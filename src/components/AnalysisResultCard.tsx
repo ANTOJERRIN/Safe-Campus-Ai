@@ -65,7 +65,7 @@ export default function AnalysisResultCard({
   return (
     <section
       aria-label="Safety analysis report"
-      className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden"
+      className="glass-card overflow-hidden"
     >
       {/* Risk Summary Header */}
       <div className={`flex flex-col gap-3 border-b px-6 py-5 sm:flex-row sm:items-center sm:justify-between ${risk.container}`}>

@@ -124,10 +124,10 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#0D9488]">
+      <div className="flow-page-heading space-y-2">
+        <div className="flow-page-heading__label">
           <Award className="h-4 w-4" aria-hidden="true" />
-          <span>Module 05 · Interactive Security Practice</span>
+          <span>Cybersecurity practice</span>
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B162C] sm:text-3xl">
           Cybersecurity Awareness Quiz Generator
@@ -139,7 +139,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
 
       {/* Setup Screen */}
       {questions.length === 0 && !loading && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+        <section className="glass-card p-6 space-y-6">
           <div className="space-y-3">
             <h2 className="font-display text-sm font-semibold text-[#0B162C]">
               1. Select Cybersecurity Category
@@ -170,7 +170,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
               <h2 className="font-display text-sm font-semibold text-[#0B162C]">
                 2. Difficulty Level
               </h2>
-              <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+              <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
                 {DIFFICULTIES.map((diff) => {
                   const active = difficulty === diff;
                   return (
@@ -178,7 +178,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
                       key={diff}
                       type="button"
                       onClick={() => setDifficulty(diff)}
-                      className={`flex-1 min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[38px] min-w-0 rounded-md px-1 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${
                         active
                           ? 'bg-white text-[#0B162C] shadow-xs'
                           : 'text-slate-600 hover:text-[#0B162C]'
@@ -231,7 +231,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
             <button
               type="button"
               onClick={startQuiz}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 flow-primary rounded-lg px-6 py-2.5 text-sm font-semibold text-white transition-colors"
             >
               <span>Generate &amp; Start Quiz</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -244,7 +244,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
       {loading && (
         <div
           aria-live="polite"
-          className="rounded-xl border border-slate-200 bg-white p-10 text-center space-y-2"
+          className="glass-card p-10 text-center space-y-2"
         >
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#2563EB]" aria-hidden="true" />
           <p className="font-display text-sm font-semibold text-[#0B162C]">
@@ -255,7 +255,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
 
       {/* Active Quiz Question */}
       {!loading && questions.length > 0 && !finished && currentQuestion && (
-        <section className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+        <section className="glass-card overflow-hidden">
           <div className="border-b border-slate-200 bg-[#F8FAFC] px-6 py-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
@@ -368,7 +368,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
 
       {/* Quiz Final Summary */}
       {!loading && finished && questions.length > 0 && (
-        <section className="rounded-xl border border-slate-200 bg-white p-8 shadow-xs space-y-6">
+        <section className="glass-card p-8 space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-6">
             <div>
               <p className="text-xs font-semibold text-[#0D9488]">
@@ -398,7 +398,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
             <button
               type="button"
               onClick={startQuiz}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+              className="inline-flex min-h-[44px] items-center gap-2 flow-primary rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Retake Quiz</span>
@@ -415,7 +415,7 @@ export default function QuizPage({ quizAttempts, onSaveAttempt }: QuizPageProps)
       )}
 
       {/* Previous Quiz Attempts History */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <section className="glass-card overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <h2 className="font-display text-base font-bold text-[#0B162C]">
             Previous Quiz Attempts

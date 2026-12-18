@@ -87,13 +87,13 @@ export default function AccountPanel({ onSession }: { onSession: (session: Sessi
     finally { setBusy(false); }
   }
 
-  return <section className="border-b border-slate-200 bg-white" aria-label="Account">
-    <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+  return <section className="flow-account" aria-label="Account">
+    <div className="flow-container">
+      <div className="flow-account__row">
         <span>{session ? `Signed in as ${session.user.email ?? 'user'}` : 'Sign in to your SafeCampus account'}</span>
-        <button type="button" onClick={() => setOpen(!open)} className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-blue-700" aria-expanded={open}>{open ? 'Close' : 'Account'}</button>
+        <button type="button" onClick={() => setOpen(!open)} className="water-button water-button--glass flow-account__button" aria-expanded={open}>{open ? 'Close' : 'Account'}</button>
       </div>
-      {open && <div className="mt-3 max-w-md space-y-3">
+      {open && <div className="glass-card mt-2 ml-auto max-w-md space-y-3 p-5">
         {!supabase ? <p role="status">{supabaseConfigError}</p> : recovering || resetRequested ? <form onSubmit={resetPassword} className="space-y-3">
           {recovering ? <label className="block text-sm">New password<input className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" type="password" autoComplete="new-password" required minLength={6} value={password} onChange={e => setPassword(e.target.value)} /></label> : <label className="block text-sm">Email<input className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>}
           <div className="flex items-center gap-3"><button disabled={busy} className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">{busy ? 'Please wait…' : recovering ? 'Update password' : 'Send reset link'}</button>{!recovering && <button type="button" className="text-sm text-blue-700 underline" onClick={() => { setResetRequested(false); setMessage(''); }}>Back to sign in</button>}</div>

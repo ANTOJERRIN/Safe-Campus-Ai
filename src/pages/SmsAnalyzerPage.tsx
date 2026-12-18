@@ -67,10 +67,10 @@ export default function SmsAnalyzerPage({ onRecordActivity }: SmsAnalyzerPagePro
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#0D9488]">
+      <div className="flow-page-heading space-y-2">
+        <div className="flow-page-heading__label">
           <MessageSquareWarning className="h-4 w-4" aria-hidden="true" />
-          <span>Module 01 · Smishing &amp; Text Threat Awareness</span>
+          <span>Smishing &amp; text threats</span>
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B162C] sm:text-3xl">
           Suspicious SMS Analyzer
@@ -81,7 +81,7 @@ export default function SmsAnalyzerPage({ onRecordActivity }: SmsAnalyzerPagePro
       </div>
 
       {/* Sample Messages Bar */}
-      <section aria-label="Sample SMS messages" className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+      <section aria-label="Sample SMS messages" className="glass-card p-5 space-y-3">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-sm font-semibold text-[#0B162C]">
             Sample Messages for Immediate Testing
@@ -108,7 +108,7 @@ export default function SmsAnalyzerPage({ onRecordActivity }: SmsAnalyzerPagePro
       {/* SMS Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
+        className="glass-card p-6 space-y-5"
       >
         <div className="space-y-2">
           <label
@@ -151,7 +151,7 @@ export default function SmsAnalyzerPage({ onRecordActivity }: SmsAnalyzerPagePro
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center gap-2 flow-primary rounded-lg px-6 py-2.5 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             <span>{loading ? 'Analyzing Message...' : 'Analyze Message'}</span>
@@ -179,7 +179,7 @@ export default function SmsAnalyzerPage({ onRecordActivity }: SmsAnalyzerPagePro
       {loading && (
         <div
           aria-live="polite"
-          className="rounded-xl border border-slate-200 bg-white p-8 text-center space-y-2"
+          className="glass-card p-8 text-center space-y-2"
         >
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#2563EB]" aria-hidden="true" />
           <p className="font-display text-sm font-semibold text-[#0B162C]">

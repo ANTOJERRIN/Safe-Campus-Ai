@@ -6,13 +6,8 @@ interface FooterProps {
 }
 
 export default function Footer({ onNavigate }: FooterProps) {
-  const handleNav = (page: AppPage) => {
-    onNavigate(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="border-t border-slate-200 bg-[#0B162C] text-slate-300">
+    <footer className="flow-footer text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-3">
@@ -25,7 +20,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-slate-300/90 max-w-sm">
-              Smart Campus Safety &amp; Digital Awareness Platform built for college students and university communities. Built for demonstration at REVA University&apos;s Campus Developer Summit 2026.
+              Digital safety tools for college students and university communities.
             </p>
           </div>
 
@@ -35,7 +30,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('dashboard')}
+                  onClick={() => onNavigate('dashboard')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Security Dashboard
@@ -44,7 +39,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('sms')}
+                  onClick={() => onNavigate('sms')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Suspicious SMS Analyzer
@@ -53,7 +48,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('internship')}
+                  onClick={() => onNavigate('internship')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Internship Offer Checker
@@ -62,7 +57,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('email')}
+                  onClick={() => onNavigate('email')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Phishing Email Analyzer
@@ -71,7 +66,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('emergency')}
+                  onClick={() => onNavigate('emergency')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Campus Emergency Assistant
@@ -80,7 +75,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('quiz')}
+                  onClick={() => onNavigate('quiz')}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Cybersecurity Awareness Quiz
@@ -97,7 +92,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               SafeCampus AI provides educational pattern analysis and safety checklists. It is not a guaranteed fraud detection engine and never replaces official university security or emergency services (dial 112).
             </p>
             <p className="text-xs text-slate-400">
-              Privacy Policy: Never submit real OTPs, passwords, or banking PINs. Quiz progress and activity logs are stored locally in your browser.
+              Keep OTPs, passwords, and banking PINs out of submissions. Activity and quiz scores are saved in your browser as a guest or to your account when signed in.
             </p>
           </div>
         </div>
