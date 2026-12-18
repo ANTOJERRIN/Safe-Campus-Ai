@@ -98,11 +98,8 @@ export default function DashboardPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flow-page-heading flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-[#0D9488]">
-            SafeCampus AI Workspace
-          </p>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#0B162C] sm:text-3xl">
             Campus Safety Dashboard
           </h1>
@@ -161,7 +158,7 @@ export default function DashboardPage({
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+            className="glass-card p-5"
           >
             <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
             <p className="mt-2 font-display text-3xl font-bold text-[#0B162C] tabular-nums">
@@ -188,7 +185,7 @@ export default function DashboardPage({
                   onNavigate(mod.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-xs transition-colors hover:border-[#2563EB] hover:bg-[#F8FBFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="flex items-center gap-3 glass-card p-4 text-left transition-colors hover:border-[#2563EB] hover:bg-[#F8FBFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#1D4ED8]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -208,7 +205,7 @@ export default function DashboardPage({
       {/* Recent Activity & Quiz History */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Recent Safety Checks */}
-        <section className="rounded-xl border border-slate-200 bg-white shadow-xs lg:col-span-7 overflow-hidden">
+        <section className="glass-card lg:col-span-7 overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
             <h2 className="font-display text-base font-bold text-[#0B162C]">
               Recent Safety Activity
@@ -230,7 +227,7 @@ export default function DashboardPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('sms')}
-                  className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                  className="flow-primary rounded-lg px-4 py-2 text-xs font-semibold text-white"
                 >
                   Run First SMS Check
                 </button>
@@ -281,7 +278,7 @@ export default function DashboardPage({
         </section>
 
         {/* Quiz Attempts Summary */}
-        <section className="rounded-xl border border-slate-200 bg-white shadow-xs lg:col-span-5 overflow-hidden">
+        <section className="glass-card lg:col-span-5 overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
             <h2 className="font-display text-base font-bold text-[#0B162C]">
               Recent Quiz Attempts

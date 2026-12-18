@@ -38,6 +38,24 @@ import {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>('home');
+  const main = useRef<HTMLElement>(null);
+  const lastPage = useRef(currentPage);
+
+  useEffect(() => {
+    if (lastPage.current === currentPage) return;
+    lastPage.current = currentPage;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    main.current?.focus({ preventScroll: true });
+  }, [currentPage]);
+  const navigate = (page: AppPage) => {
+    if (page === currentPage) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      main.current?.focus({ preventScroll: true });
+    } else {
+      setCurrentPage(page);
+    }
+  };
+
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(!supabase);
   const [reloadVersion, setReloadVersion] = useState(0);
@@ -165,8 +183,9 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F8FD] text-[#0B162C]">
-      <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
+    <div className="flow-app flex min-h-screen flex-col">
+      <a className="flow-skip" href="#main-content">Skip to content</a>
+      <Navbar currentPage={currentPage} onNavigate={navigate} />
       <AccountPanel onSession={handleSession} />
       {cloudError && <div role="alert" className="bg-amber-100 px-4 py-3 text-center text-sm text-amber-950">{cloudError} <button type="button" onClick={() => setReloadVersion(value => value + 1)} className="ml-2 underline">Retry loading account data</button></div>}
       {userId && currentPage === 'dashboard' && <div className="mx-auto w-full max-w-7xl px-4 pt-5 text-sm">
@@ -176,13 +195,13 @@ export default function App() {
       </div>}
 
       {!authReady && <p role="status" className="px-4 py-8 text-center">Restoring your account…</p>}
-      <main key={userId ?? 'guest'} className="flex-1" hidden={!authReady} inert={!authReady}>
-        {currentPage === 'home' && <LandingPage onNavigate={setCurrentPage} />}
+      <main id="main-content" ref={main} tabIndex={-1} key={userId ?? 'guest'} className="flow-main flex-1" hidden={!authReady} inert={!authReady}>
+        {currentPage === 'home' && <LandingPage onNavigate={navigate} />}
         {currentPage === 'dashboard' && (
           <DashboardPage
             activities={activities}
             quizAttempts={quizAttempts}
-            onNavigate={setCurrentPage}
+            onNavigate={navigate}
             onClearHistory={handleClearHistory}
             onRestoreDemo={handleRestoreDemo}
             cloudMode={!!userId}
@@ -214,7 +233,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={setCurrentPage} />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }
